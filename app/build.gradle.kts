@@ -17,15 +17,15 @@ base {
 
 android {
     namespace = "ee.prica.callblocker"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "ee.prica.callblocker"
         // CallScreeningService can only reject calls from API 29 (Android 10) onwards,
         // where an app can hold ROLE_CALL_SCREENING without being the default dialer.
         minSdk = 29
-        // Play requires new apps to target API 36 from 31 Aug 2026.
-        targetSdk = 36
+        // Play requires new apps to target at least API 36 since 31 Aug 2026.
+        targetSdk = 37
         // Play rejects a re-upload of an already-used versionCode, so CI overrides it
         // with a monotonic build number.
         versionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 1

@@ -50,10 +50,10 @@ The app also keeps its own list of the last 100 blocked calls, visible on the ma
   dialer could screen calls.
 - **JDK 17** — what CI uses and what the project is verified against. Android Studio
   ships its own bundled JDK, so building there needs no system JDK at all.
-- Android SDK with platform 36 and build-tools 36 (`compileSdk 36`).
+- Android SDK with platform 37 and build-tools 36 (`compileSdk 37`).
 
-Toolchain versions, all pinned in the repo: Gradle **9.7.0** (wrapper), Android Gradle
-Plugin **9.3.1**, Kotlin **2.4.10**. AGP 9 has Kotlin support built in, so there is no
+Toolchain versions, all pinned in the repo: Gradle **9.9.4** (wrapper), Android Gradle
+Plugin **9.5.3**, Kotlin **2.5.0**. AGP 9 has Kotlin support built in, so there is no
 separate Kotlin plugin applied.
 
 ## Building
