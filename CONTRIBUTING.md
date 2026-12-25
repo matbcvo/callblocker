@@ -10,6 +10,7 @@ needs installing:
 ```bash
 ./gradlew assembleDebug     # app/build/outputs/apk/debug/
 ./gradlew installDebug      # to a connected device
+./gradlew testDebugUnitTest # unit tests, no device needed
 ./gradlew lintDebug         # what CI checks
 ```
 
@@ -24,7 +25,7 @@ they work on pull requests from forks:
 | Job | What it does |
 | --- | --- |
 | `translations` | Checks every translation is complete and declared. Seconds, no SDK. |
-| `build` | Builds the debug APK and the release bundle. |
+| `build` | Runs the unit tests, then builds the debug APK and the release bundle. |
 | `lint` | Runs Android lint. Informational — it will not block a merge. |
 
 ## Adding a translation
@@ -67,7 +68,7 @@ string is missing, extra, or translated when it is marked `translatable="false"`
 ## Pull requests
 
 - One change per pull request, please.
-- Match the surrounding style. The project has no third-party dependencies and that is
+- Match the surrounding style. The app has no third-party dependencies and that is
   deliberate — a pull request adding one needs to make its case.
 - Explain *why* in the description. The what is visible in the diff.
 

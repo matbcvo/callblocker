@@ -81,27 +81,18 @@ class CallBlockerService : CallScreeningService() {
     private fun shouldAllowCall(callDetails: Call.Details): Boolean {
         if (callDetails.callDirection != Call.Details.DIRECTION_INCOMING) return true
 
+        val canReadContacts = checkSelfPermission(Manifest.permission.READ_CONTACTS) ==
+            PackageManager.PERMISSION_GRANTED
+        if (!canReadContacts) Log.w(LOG_TAG, "READ_CONTACTS not granted")
+
         val preferences = Preferences(this)
-        if (!preferences.blockingEnabled) return true
-
-        // Checked before the contacts permission, so strangers stay blocked without it.
-        // Saved contacts do not: unless the app may read contacts, Android lets their
-        // calls ring without consulting this service at all.
-        if (preferences.blockEveryIncomingCall) return false
-
-        if (checkSelfPermission(Manifest.permission.READ_CONTACTS)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
-            Log.w(LOG_TAG, "READ_CONTACTS not granted, allowing call")
-            return true
-        }
-
-        // A withheld / payphone / unknown-presentation call has no number to match,
-        // so it can never be a contact.
-        val incomingNumber = callDetails.handle?.schemeSpecificPart?.takeIf { it.isNotBlank() }
-            ?: return false
-
-        return isNumberInContacts(incomingNumber)
+        return shouldAllowIncomingCall(
+            isBlockingActive = preferences.blockingEnabled,
+            blockEveryIncomingCall = preferences.blockEveryIncomingCall,
+            canReadContacts = canReadContacts,
+            number = callDetails.handle?.schemeSpecificPart,
+            isInContacts = ::isNumberInContacts,
+        )
     }
 
     /**
