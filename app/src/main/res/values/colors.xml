@@ -1,4 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Android 10 and 11 have no wallpaper-based palette, so these are toned from the
+         launcher icon's red. values-v31 swaps in the user's own colours. -->
+    <color name="primary">#B3261E</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#FFDAD5</color>
+    <color name="on_primary_container">#410001</color>
+    <color name="background">#FCEEEC</color>
+    <color name="surface">#FFFBFF</color>
+    <color name="surface_variant">#F5DDDA</color>
+    <color name="on_surface">#231918</color>
+    <color name="on_surface_variant">#534341</color>
+    <color name="outline">#857370</color>
+
+    <!-- "Something needs your attention". Fixed rather than wallpaper-based, so it always
+         stands apart from the normal state. -->
+    <color name="attention_container">#FFDEA6</color>
+    <color name="on_attention_container">#271900</color>
+
     <color name="ic_launcher_background">#B3261E</color>
 </resources>

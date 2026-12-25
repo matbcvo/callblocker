@@ -68,11 +68,11 @@ body:
     attributes:
       label: Which options were switched on?
       options:
-        - label: Block incoming calls from unknown numbers
-        - label: Block incoming calls from contacts
-        - label: Silence incoming calls instead of rejecting them
-        - label: Keep blocked calls in the system call log
-        - label: Notify me when an incoming call is blocked
+        - label: Block unknown numbers
+        - label: Block contacts too
+        - label: Silence instead of rejecting
+        - label: Keep in the system call log
+        - label: Notify me
 
   - type: dropdown
     id: caller

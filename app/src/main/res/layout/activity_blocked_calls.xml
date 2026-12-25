@@ -1,24 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipToPadding="false"
     android:fillViewport="true">
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingHorizontal="@dimen/screen_margin"
+        android:paddingBottom="24dp">
 
-        <TextView
-            android:id="@+id/history_empty_message"
+        <LinearLayout
+            android:id="@+id/history_empty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingVertical="12dp"
-            android:text="@string/history_empty"
-            android:textColor="?android:attr/textColorSecondary" />
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="24dp"
+            tools:ignore="UseCompoundDrawables">
+
+            <ImageView
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:background="@drawable/circle"
+                android:backgroundTint="@color/primary_container"
+                android:importantForAccessibility="no"
+                android:padding="24dp"
+                android:src="@drawable/ic_shield"
+                android:tint="@color/on_primary_container" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center_horizontal"
+                android:text="@string/history_empty"
+                android:textAppearance="@style/RowTitle" />
+        </LinearLayout>
 
         <!-- Clearing lives in the app bar menu, not at the end of this list: with a
              full history the button would have been a long scroll away. -->
@@ -28,5 +50,5 @@
             android:layout_height="wrap_content"
             android:orientation="vertical" />
 
-    </LinearLayout>
+    </FrameLayout>
 </ScrollView>

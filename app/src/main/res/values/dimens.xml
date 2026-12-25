@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Grows on wide screens so rows do not stretch across a whole tablet. -->
+    <dimen name="screen_margin">16dp</dimen>
+</resources>

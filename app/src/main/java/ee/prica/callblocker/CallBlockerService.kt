@@ -45,7 +45,8 @@ class CallBlockerService : CallScreeningService() {
         }
 
         val preferences = Preferences(this)
-        val incomingNumber = callDetails.handle?.schemeSpecificPart
+        // Some networks present a withheld number as an empty one rather than none at all.
+        val incomingNumber = callDetails.handle?.schemeSpecificPart?.takeIf { it.isNotBlank() }
         val callResponse = if (preferences.silenceInsteadOfReject) {
             // Let the call arrive, but keep the phone quiet. It rings out to voicemail
             // instead of giving the caller a busy tone.
@@ -159,6 +160,7 @@ class CallBlockerService : CallScreeningService() {
             .setContentIntent(openApplicationIntent)
             .setAutoCancel(true)
             .setCategory(Notification.CATEGORY_STATUS)
+            .setColor(getColor(R.color.primary))
 
         // Nothing to dial or text when the caller withheld their number.
         if (blockedNumber != null) {

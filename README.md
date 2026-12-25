@@ -30,19 +30,20 @@ swallows every call when a permission changes is worse than no blocker at all.
 
 ## Options
 
-- **Block incoming calls from unknown numbers** — master switch; when off nothing is filtered.
-- **Block incoming calls from contacts** — off by default. Turns the app into a total block:
+- **Block unknown numbers** — master switch; when off nothing is filtered.
+- **Block contacts too** — off by default. Turns the app into a total block:
   every incoming call is rejected, saved contacts included, and nobody can reach you by
   phone. Contacts permission is not consulted in this mode, since there is nothing to
   look up. Note that Android's own Do Not Disturb covers the common case better, with
   schedules and exceptions for repeat callers; this option is for wanting the phone line
   shut outright.
-- **Silence incoming calls instead of rejecting them** — the call still arrives but the phone stays quiet and
+- **Silence instead of rejecting** — the call still arrives but the phone stays quiet and
   rings out to voicemail, instead of the caller getting a busy tone.
-- **Keep blocked calls in the system call log** — on by default, so you can see what you missed.
-- **Notify me when an incoming call is blocked** — a low-priority notification per blocked caller.
+- **Keep in the system call log** — on by default, so you can see what you missed.
+- **Notify me** — a low-priority notification per blocked caller.
 
-The app also keeps its own list of the last 100 blocked calls, visible on the main screen.
+The app also keeps its own list of the last 100 blocked calls, opened from the main
+screen, which shows the latest one.
 
 ## Requirements
 
@@ -199,10 +200,10 @@ test on hardware.
 - Only one app can hold the screening role, so this cannot coexist with a carrier or
   Google spam filter.
 - Rejected calls typically reach the caller as a busy signal; some networks send them to
-  voicemail instead. Use **Silence instead of reject** if you want voicemail to be
+  voicemail instead. Use **Silence instead of rejecting** if you want voicemail to be
   reliable.
 - Emergency callbacks are not special-cased: if an emergency service calls you back from
   a number you have not saved, it will be blocked. Turn blocking off if you are expecting
-  such a call. With **Block incoming calls from contacts** enabled this extends to every
+  such a call. With **Block contacts too** enabled this extends to every
   caller without exception — the setting is persistent and does not expire on its own, so
   it is easy to leave on and forget.
