@@ -33,6 +33,8 @@ swallows every call when a permission changes is worse than no blocker at all.
 - **Block unknown numbers** — master switch; when off nothing is filtered.
 - **Pause for a while** — lets every call ring for an hour or until 08:00 tomorrow, then
   blocking turns back on by itself. For when you are expecting a courier or a doctor.
+- **Quick Settings tile** — one tap pauses blocking for an hour, another turns it back on.
+  Add it from the app's menu on Android 13 and newer, or by editing Quick Settings.
 - **Block contacts too** — off by default. Turns the app into a total block:
   every incoming call is rejected, saved contacts included, and nobody can reach you by
   phone. This still needs contacts permission: without it Android lets calls from saved
