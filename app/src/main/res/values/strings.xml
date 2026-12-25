@@ -54,6 +54,12 @@
     <string name="url_source" translatable="false">https://github.com/matbcvo/callblocker</string>
     <string name="url_privacy" translatable="false">https://matbcvo.github.io/callblocker/privacy.html</string>
 
+    <string name="action_add_tile">Add Quick Settings tile</string>
+    <string name="tile_on">On</string>
+    <string name="tile_off">Off</string>
+    <string name="tile_paused_until">Until %1$s</string>
+    <string name="tile_already_added">The tile is already in Quick Settings.</string>
+
     <string name="channel_blocked_calls">Blocked incoming calls</string>
     <string name="notification_title">Incoming call blocked</string>
 

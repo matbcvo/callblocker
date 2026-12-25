@@ -1,5 +1,7 @@
 package ee.prica.callblocker
 
+import android.content.Context
+import android.text.format.DateUtils
 import java.time.Instant
 import java.time.LocalTime
 import java.time.ZoneId
@@ -28,3 +30,13 @@ internal fun tomorrowMorningMillis(nowMillis: Long, timeZone: ZoneId): Long =
         .atZone(timeZone)
         .toInstant()
         .toEpochMilli()
+
+/** Just the time, or the weekday as well when the pause does not end today. */
+internal fun Context.describePauseEnd(pausedUntilMillis: Long): String {
+    val weekday = if (DateUtils.isToday(pausedUntilMillis)) 0 else DateUtils.FORMAT_SHOW_WEEKDAY
+    return DateUtils.formatDateTime(
+        this,
+        pausedUntilMillis,
+        DateUtils.FORMAT_SHOW_TIME or weekday,
+    )
+}

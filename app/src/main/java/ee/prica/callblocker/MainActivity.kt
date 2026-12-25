@@ -3,11 +3,14 @@ package ee.prica.callblocker
 import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
+import android.app.StatusBarManager
 import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
+import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -84,7 +87,7 @@ class MainActivity : Activity() {
             if (preferences.isBlockingActive) {
                 choosePauseLength()
             } else {
-                setBlockingEnabled(true)
+                preferences.switchBlocking(true)
                 render()
             }
         }
@@ -101,7 +104,7 @@ class MainActivity : Activity() {
         blockEveryCallSwitch.appendSummary(R.string.option_block_contacts_hint)
         silenceInsteadOfRejectSwitch.appendSummary(R.string.option_silence_hint)
 
-        blockingEnabledSwitch.onUserChange { setBlockingEnabled(it) }
+        blockingEnabledSwitch.onUserChange { preferences.switchBlocking(it) }
         blockEveryCallSwitch.onUserChange { preferences.blockEveryIncomingCall = it }
         silenceInsteadOfRejectSwitch.onUserChange { preferences.silenceInsteadOfReject = it }
         keepInCallLogSwitch.onUserChange { preferences.keepBlockedCallsInCallLog = it }
@@ -132,10 +135,17 @@ class MainActivity : Activity() {
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.main, menu)
+        // Before Android 13 only the user can add a tile, by editing Quick Settings.
+        menu.findItem(R.id.action_add_tile).isVisible =
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         return true
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == R.id.action_add_tile) {
+            requestQuickSettingsTile()
+            return true
+        }
         if (item.itemId == R.id.action_privacy_policy) {
             openLink(getString(R.string.url_privacy))
             return true
@@ -148,18 +158,21 @@ class MainActivity : Activity() {
         render()
     }
 
+    /**
+     * Quick Settings opens over the app without pausing it, so a tap on the tile would
+     * otherwise leave an outdated status on screen.
+     */
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) render()
+    }
+
     override fun onPause() {
         statusCard.removeCallbacks(renderWhenPauseEnds)
         super.onPause()
     }
 
     // --- pausing -----------------------------------------------------------------
-
-    /** Either way a temporary pause is over: the user has now chosen on or off. */
-    private fun setBlockingEnabled(isEnabled: Boolean) {
-        preferences.pausedUntilMillis = 0
-        preferences.blockingEnabled = isEnabled
-    }
 
     private fun choosePauseLength() {
         val nowMillis = System.currentTimeMillis()
@@ -283,6 +296,23 @@ class MainActivity : Activity() {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             isPermissionGranted(Manifest.permission.POST_NOTIFICATIONS)
 
+    // --- quick settings ----------------------------------------------------------
+
+    private fun requestQuickSettingsTile() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        getSystemService(StatusBarManager::class.java)?.requestAddTileService(
+            ComponentName(this, BlockingTileService::class.java),
+            getString(R.string.app_name),
+            Icon.createWithResource(this, R.drawable.ic_blocked),
+            mainExecutor,
+        ) { result ->
+            // Android shows nothing in this case, so the tap would seem to do nothing.
+            if (result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) {
+                Toast.makeText(this, R.string.tile_already_added, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
     // --- about -------------------------------------------------------------------
 
     private fun applicationVersionName(): String {
@@ -394,17 +424,6 @@ class MainActivity : Activity() {
             statusDetailText.text =
                 getString(R.string.status_paused_until_detail, describePauseEnd(pausedUntilMillis))
         }
-    }
-
-    /** Just the time, or the weekday as well when the pause does not end today. */
-    private fun describePauseEnd(pausedUntilMillis: Long): String {
-        val weekday =
-            if (DateUtils.isToday(pausedUntilMillis)) 0 else DateUtils.FORMAT_SHOW_WEEKDAY
-        return DateUtils.formatDateTime(
-            this,
-            pausedUntilMillis,
-            DateUtils.FORMAT_SHOW_TIME or weekday,
-        )
     }
 
     private fun missingContactsDetail(): Int =

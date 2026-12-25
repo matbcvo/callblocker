@@ -35,6 +35,12 @@ class Preferences(context: Context) {
     val isBlockingActive: Boolean
         get() = isBlockingActive(blockingEnabled, pausedUntilMillis, System.currentTimeMillis())
 
+    /** Turns blocking on or off for good, which also ends any temporary pause. */
+    fun switchBlocking(isEnabled: Boolean) {
+        pausedUntilMillis = 0
+        blockingEnabled = isEnabled
+    }
+
     /**
      * When true nothing gets through at all — saved contacts are blocked alongside
      * everyone else. Off by default: the app's whole promise is that people you know

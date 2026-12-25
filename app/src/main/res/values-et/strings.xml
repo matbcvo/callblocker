@@ -52,6 +52,12 @@
     <string name="action_privacy_policy">Privaatsuspoliitika</string>
     <string name="no_browser">Linkide avamiseks pole ühtegi rakendust.</string>
 
+    <string name="action_add_tile">Lisa kiirseadete paan</string>
+    <string name="tile_on">Sees</string>
+    <string name="tile_off">Väljas</string>
+    <string name="tile_paused_until">Peatatud · %1$s</string>
+    <string name="tile_already_added">Paan on juba kiirseadetes.</string>
+
     <string name="channel_blocked_calls">Blokeeritud sissetulevad kõned</string>
     <string name="notification_title">Sissetulev kõne blokeeritud</string>
 
