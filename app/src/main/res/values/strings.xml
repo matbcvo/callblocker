@@ -10,6 +10,7 @@
     <string name="status_blocking_everything_silenced_detail">Every incoming call is silenced, including calls from your contacts. Your phone will not ring for anyone.</string>
     <string name="status_paused">Blocking is paused</string>
     <string name="status_paused_detail">Every incoming call rings through until you turn blocking back on.</string>
+    <string name="status_paused_until_detail">Every incoming call rings through until %1$s. Blocking then turns back on by itself.</string>
     <string name="status_inactive">Not set up</string>
     <string name="status_inactive_detail">Android only lets the chosen call screening app filter incoming calls. Set this app as the screening app to start blocking.</string>
     <string name="status_no_contacts">Contacts access needed</string>
@@ -18,6 +19,11 @@
 
     <string name="action_set_screening_app">Set as call screening app</string>
     <string name="action_allow_contacts">Allow contacts access</string>
+    <string name="action_pause">Pause for a while</string>
+    <string name="action_resume">Turn blocking back on</string>
+    <string name="pause_title">Pause blocking</string>
+    <string name="pause_one_hour">For 1 hour</string>
+    <string name="pause_until_tomorrow">Until tomorrow at %1$s</string>
 
     <string name="section_who_to_block">Who to block</string>
     <string name="section_when_blocked">When a call is blocked</string>

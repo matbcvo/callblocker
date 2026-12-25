@@ -10,6 +10,7 @@
     <string name="status_blocking_everything_silenced_detail">Kõik sissetulevad kõned vaigistatakse, kaasa arvatud kõned sinu kontaktidelt. Sinu telefon ei helise kellegi kõne peale.</string>
     <string name="status_paused">Blokeerimine on peatatud</string>
     <string name="status_paused_detail">Kõik sissetulevad kõned tulevad läbi, kuni lülitad blokeerimise uuesti sisse.</string>
+    <string name="status_paused_until_detail">Kõik sissetulevad kõned tulevad seni läbi. Blokeerimine lülitub ise uuesti sisse: %1$s.</string>
     <string name="status_inactive">Seadistamata</string>
     <string name="status_inactive_detail">Android lubab sissetulevaid kõnesid filtreerida ainult valitud kõnede sõelumise rakendusel. Määra see rakendus sõelumisrakenduseks, et blokeerimist alustada.</string>
     <string name="status_no_contacts">Vajalik on juurdepääs kontaktidele</string>
@@ -18,6 +19,11 @@
 
     <string name="action_set_screening_app">Määra kõnede sõelumise rakenduseks</string>
     <string name="action_allow_contacts">Luba juurdepääs kontaktidele</string>
+    <string name="action_pause">Peata ajutiselt</string>
+    <string name="action_resume">Lülita blokeerimine uuesti sisse</string>
+    <string name="pause_title">Peata blokeerimine</string>
+    <string name="pause_one_hour">1 tunniks</string>
+    <string name="pause_until_tomorrow">Homseni (kell %1$s)</string>
 
     <string name="section_who_to_block">Keda blokeerida</string>
     <string name="section_when_blocked">Kui kõne blokeeritakse</string>
