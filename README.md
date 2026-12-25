@@ -31,6 +31,8 @@ swallows every call when a permission changes is worse than no blocker at all.
 ## Options
 
 - **Block unknown numbers** — master switch; when off nothing is filtered.
+- **Pause for a while** — lets every call ring for an hour or until 08:00 tomorrow, then
+  blocking turns back on by itself. For when you are expecting a courier or a doctor.
 - **Block contacts too** — off by default. Turns the app into a total block:
   every incoming call is rejected, saved contacts included, and nobody can reach you by
   phone. This still needs contacts permission: without it Android lets calls from saved
@@ -205,6 +207,6 @@ test on hardware.
   reliable.
 - Emergency callbacks are not special-cased: if an emergency service calls you back from
   a number you have not saved, it will be blocked. Turn blocking off if you are expecting
-  such a call. With **Block contacts too** enabled this extends to every
+  such a call, or pause it. With **Block contacts too** enabled this extends to every
   caller without exception — the setting is persistent and does not expire on its own, so
   it is easy to leave on and forget.

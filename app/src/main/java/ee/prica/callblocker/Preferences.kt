@@ -26,6 +26,15 @@ class Preferences(context: Context) {
         get() = sharedPreferences.getBoolean(KEY_BLOCKING_ENABLED, true)
         set(value) = sharedPreferences.edit().putBoolean(KEY_BLOCKING_ENABLED, value).apply()
 
+    /** When a temporary pause runs out. In the past, or zero, when there is none. */
+    var pausedUntilMillis: Long
+        get() = sharedPreferences.getLong(KEY_PAUSED_UNTIL, 0)
+        set(value) = sharedPreferences.edit().putLong(KEY_PAUSED_UNTIL, value).apply()
+
+    /** Whether calls are screened right now: switched on and not temporarily paused. */
+    val isBlockingActive: Boolean
+        get() = isBlockingActive(blockingEnabled, pausedUntilMillis, System.currentTimeMillis())
+
     /**
      * When true nothing gets through at all — saved contacts are blocked alongside
      * everyone else. Off by default: the app's whole promise is that people you know
@@ -91,6 +100,7 @@ class Preferences(context: Context) {
 
     private companion object {
         const val KEY_BLOCKING_ENABLED = "enabled"
+        const val KEY_PAUSED_UNTIL = "paused_until"
         const val KEY_BLOCK_EVERY_INCOMING_CALL = "block_every_incoming_call"
         const val KEY_SILENCE_INSTEAD_OF_REJECT = "silence_instead_of_reject"
         const val KEY_KEEP_IN_CALL_LOG = "keep_in_call_log"

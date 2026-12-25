@@ -87,7 +87,7 @@ class CallBlockerService : CallScreeningService() {
 
         val preferences = Preferences(this)
         return shouldAllowIncomingCall(
-            isBlockingActive = preferences.blockingEnabled,
+            isBlockingActive = preferences.isBlockingActive,
             blockEveryIncomingCall = preferences.blockEveryIncomingCall,
             canReadContacts = canReadContacts,
             number = callDetails.handle?.schemeSpecificPart,

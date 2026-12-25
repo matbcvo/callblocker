@@ -2,6 +2,7 @@ package ee.prica.callblocker
 
 import android.Manifest
 import android.app.Activity
+import android.app.AlertDialog
 import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -23,6 +24,7 @@ import android.widget.ImageView
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
+import java.time.ZoneId
 
 /**
  * Shows whether blocking is actually live, lets the user fix whatever is missing, and
@@ -39,6 +41,7 @@ class MainActivity : Activity() {
     private lateinit var statusDetailText: TextView
     private lateinit var screeningRoleButton: Button
     private lateinit var contactsPermissionButton: Button
+    private lateinit var pauseButton: Button
     private lateinit var latestBlockedCallText: TextView
     private lateinit var blockingEnabledSwitch: Switch
     private lateinit var blockEveryCallSwitch: Switch
@@ -67,6 +70,7 @@ class MainActivity : Activity() {
         statusDetailText = findViewById(R.id.status_detail)
         screeningRoleButton = findViewById(R.id.button_screening_role)
         contactsPermissionButton = findViewById(R.id.button_contacts_permission)
+        pauseButton = findViewById(R.id.button_pause)
         latestBlockedCallText = findViewById(R.id.latest_blocked_call)
         blockingEnabledSwitch = findViewById(R.id.switch_blocking_enabled)
         blockEveryCallSwitch = findViewById(R.id.switch_block_every_call)
@@ -76,6 +80,14 @@ class MainActivity : Activity() {
 
         screeningRoleButton.setOnClickListener { requestCallScreeningRole() }
         contactsPermissionButton.setOnClickListener { requestContactsPermission() }
+        pauseButton.setOnClickListener {
+            if (preferences.isBlockingActive) {
+                choosePauseLength()
+            } else {
+                setBlockingEnabled(true)
+                render()
+            }
+        }
         findViewById<View>(R.id.row_blocked_calls).setOnClickListener {
             startActivity(Intent(this, BlockedCallsActivity::class.java))
         }
@@ -89,7 +101,7 @@ class MainActivity : Activity() {
         blockEveryCallSwitch.appendSummary(R.string.option_block_contacts_hint)
         silenceInsteadOfRejectSwitch.appendSummary(R.string.option_silence_hint)
 
-        blockingEnabledSwitch.onUserChange { preferences.blockingEnabled = it }
+        blockingEnabledSwitch.onUserChange { setBlockingEnabled(it) }
         blockEveryCallSwitch.onUserChange { preferences.blockEveryIncomingCall = it }
         silenceInsteadOfRejectSwitch.onUserChange { preferences.silenceInsteadOfReject = it }
         keepInCallLogSwitch.onUserChange { preferences.keepBlockedCallsInCallLog = it }
@@ -134,6 +146,44 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         render()
+    }
+
+    override fun onPause() {
+        statusCard.removeCallbacks(renderWhenPauseEnds)
+        super.onPause()
+    }
+
+    // --- pausing -----------------------------------------------------------------
+
+    /** Either way a temporary pause is over: the user has now chosen on or off. */
+    private fun setBlockingEnabled(isEnabled: Boolean) {
+        preferences.pausedUntilMillis = 0
+        preferences.blockingEnabled = isEnabled
+    }
+
+    private fun choosePauseLength() {
+        val nowMillis = System.currentTimeMillis()
+        val tomorrowMorning = tomorrowMorningMillis(nowMillis, ZoneId.systemDefault())
+        val choices = arrayOf(
+            getString(R.string.pause_one_hour),
+            getString(
+                R.string.pause_until_tomorrow,
+                DateUtils.formatDateTime(this, tomorrowMorning, DateUtils.FORMAT_SHOW_TIME),
+            ),
+        )
+        AlertDialog.Builder(this)
+            .setTitle(R.string.pause_title)
+            .setItems(choices) { _, index ->
+                preferences.pausedUntilMillis =
+                    if (index == 0) {
+                        System.currentTimeMillis() + ONE_HOUR_MILLIS
+                    } else {
+                        tomorrowMorning
+                    }
+                render()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     // --- setup -------------------------------------------------------------------
@@ -260,6 +310,8 @@ class MainActivity : Activity() {
 
     // --- rendering ---------------------------------------------------------------
 
+    private val renderWhenPauseEnds = Runnable { render() }
+
     private fun render() {
         renderStatus()
         renderLatestBlockedCall()
@@ -283,7 +335,7 @@ class MainActivity : Activity() {
                 R.color.attention_container,
                 R.color.on_attention_container,
             )
-            !preferences.blockingEnabled -> showStatus(
+            !preferences.isBlockingActive -> showStatus(
                 R.string.status_paused,
                 R.string.status_paused_detail,
                 R.drawable.ic_paused,
@@ -322,6 +374,37 @@ class MainActivity : Activity() {
                 R.color.on_primary_container,
             )
         }
+
+        renderPause(canPause = hasCallScreeningRole && hasContactsPermission)
+    }
+
+    private fun renderPause(canPause: Boolean) {
+        val isBlockingActive = preferences.isBlockingActive
+        pauseButton.visibility = if (canPause) View.VISIBLE else View.GONE
+        pauseButton.setText(if (isBlockingActive) R.string.action_pause else R.string.action_resume)
+
+        statusCard.removeCallbacks(renderWhenPauseEnds)
+        val pausedUntilMillis = preferences.pausedUntilMillis
+        val remainingMillis = pausedUntilMillis - System.currentTimeMillis()
+        if (!preferences.blockingEnabled || remainingMillis <= 0) return
+
+        // Only while the screen is open; the pause itself ends without any help.
+        statusCard.postDelayed(renderWhenPauseEnds, remainingMillis)
+        if (CallBlockerService.isCallScreeningRoleHeld(this)) {
+            statusDetailText.text =
+                getString(R.string.status_paused_until_detail, describePauseEnd(pausedUntilMillis))
+        }
+    }
+
+    /** Just the time, or the weekday as well when the pause does not end today. */
+    private fun describePauseEnd(pausedUntilMillis: Long): String {
+        val weekday =
+            if (DateUtils.isToday(pausedUntilMillis)) 0 else DateUtils.FORMAT_SHOW_WEEKDAY
+        return DateUtils.formatDateTime(
+            this,
+            pausedUntilMillis,
+            DateUtils.FORMAT_SHOW_TIME or weekday,
+        )
     }
 
     private fun missingContactsDetail(): Int =
@@ -352,6 +435,9 @@ class MainActivity : Activity() {
             button.backgroundTintList = contentColor
             button.setTextColor(containerColor)
         }
+        // Quieter than the setup buttons: pausing is an offer, not something to fix.
+        pauseButton.backgroundTintList = contentColor.withAlpha(PAUSE_BUTTON_ALPHA)
+        pauseButton.setTextColor(contentColor)
     }
 
     private fun renderLatestBlockedCall() {
@@ -370,7 +456,7 @@ class MainActivity : Activity() {
 
     private fun renderOptions() {
         isRendering = true
-        blockingEnabledSwitch.isChecked = preferences.blockingEnabled
+        blockingEnabledSwitch.isChecked = preferences.isBlockingActive
         blockEveryCallSwitch.isChecked = preferences.blockEveryIncomingCall
         silenceInsteadOfRejectSwitch.isChecked = preferences.silenceInsteadOfReject
         keepInCallLogSwitch.isChecked = preferences.keepBlockedCallsInCallLog
@@ -395,6 +481,8 @@ class MainActivity : Activity() {
     }
 
     private companion object {
+        /** Out of 255. */
+        const val PAUSE_BUTTON_ALPHA = 36
         const val REQUEST_CODE_CALL_SCREENING_ROLE = 1
         const val REQUEST_CODE_READ_CONTACTS = 2
         const val REQUEST_CODE_POST_NOTIFICATIONS = 3
