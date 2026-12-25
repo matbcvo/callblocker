@@ -14,6 +14,7 @@
     <string name="status_inactive_detail">Android lubab sissetulevaid kõnesid filtreerida ainult valitud kõnede sõelumise rakendusel. Määra see rakendus sõelumisrakenduseks, et blokeerimist alustada.</string>
     <string name="status_no_contacts">Vajalik on juurdepääs kontaktidele</string>
     <string name="status_no_contacts_detail">Ilma kontaktide juurdepääsuta ei tea rakendus, keda sa tunned, seega tulevad kõik sissetulevad kõned läbi.</string>
+    <string name="status_no_contacts_blocking_everything_detail">Ilma kontaktide juurdepääsuta laseb Android sinu kontaktide kõned läbi. Blokeeritakse ainult teised helistajad.</string>
 
     <string name="action_set_screening_app">Määra kõnede sõelumise rakenduseks</string>
     <string name="action_allow_contacts">Luba juurdepääs kontaktidele</string>
@@ -49,6 +50,5 @@
 
     <string name="role_unavailable">See seade ei toeta kõnede sõelumise rakendusi.</string>
     <string name="role_denied">Blokeerimine jääb välja lülitatuks, kuni see rakendus on kõnede sõelumise rakendus.</string>
-    <string name="contacts_denied">Ilma kontaktide juurdepääsuta tulevad kõik sissetulevad kõned läbi.</string>
     <string name="notifications_denied">Selle rakenduse teavitused on välja lülitatud. Saad need lubada süsteemi seadetes.</string>
 </resources>

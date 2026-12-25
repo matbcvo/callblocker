@@ -14,6 +14,7 @@
     <string name="status_inactive_detail">Android only lets the chosen call screening app filter incoming calls. Set this app as the screening app to start blocking.</string>
     <string name="status_no_contacts">Contacts access needed</string>
     <string name="status_no_contacts_detail">Without contacts access the app cannot tell who you know, so every incoming call rings through.</string>
+    <string name="status_no_contacts_blocking_everything_detail">Without contacts access Android lets calls from your contacts ring. Only other callers are blocked.</string>
 
     <string name="action_set_screening_app">Set as call screening app</string>
     <string name="action_allow_contacts">Allow contacts access</string>
@@ -51,6 +52,5 @@
 
     <string name="role_unavailable">This device does not support call screening apps.</string>
     <string name="role_denied">Blocking stays off until this app is the call screening app.</string>
-    <string name="contacts_denied">Without contacts access every incoming call rings through.</string>
     <string name="notifications_denied">Notifications are turned off for this app. You can allow them in system settings.</string>
 </resources>

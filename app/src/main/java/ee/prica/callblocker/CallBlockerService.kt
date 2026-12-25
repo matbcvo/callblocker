@@ -84,8 +84,9 @@ class CallBlockerService : CallScreeningService() {
         val preferences = Preferences(this)
         if (!preferences.blockingEnabled) return true
 
-        // Checked before the contacts lookup, so this mode keeps working even if
-        // contacts permission is missing — there is nothing to look up.
+        // Checked before the contacts permission, so strangers stay blocked without it.
+        // Saved contacts do not: unless the app may read contacts, Android lets their
+        // calls ring without consulting this service at all.
         if (preferences.blockEveryIncomingCall) return false
 
         if (checkSelfPermission(Manifest.permission.READ_CONTACTS)

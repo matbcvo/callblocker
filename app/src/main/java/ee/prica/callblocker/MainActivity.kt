@@ -165,8 +165,7 @@ class MainActivity : Activity() {
      */
     private fun requestNotificationsOnceSetUp() {
         val isSetUp = CallBlockerService.isCallScreeningRoleHeld(this) &&
-            (preferences.blockEveryIncomingCall ||
-                isPermissionGranted(Manifest.permission.READ_CONTACTS))
+            isPermissionGranted(Manifest.permission.READ_CONTACTS)
         if (isSetUp && preferences.notifyWhenCallBlocked) requestNotificationPermission()
     }
 
@@ -210,7 +209,7 @@ class MainActivity : Activity() {
             REQUEST_CODE_READ_CONTACTS -> if (isGranted) {
                 requestNotificationsOnceSetUp()
             } else {
-                Toast.makeText(this, R.string.contacts_denied, Toast.LENGTH_LONG).show()
+                Toast.makeText(this, missingContactsDetail(), Toast.LENGTH_LONG).show()
                 // After repeated denials Android stops showing the dialog, which would
                 // leave the button doing nothing. Settings is the only way left.
                 if (!couldExplainContactsRequest &&
@@ -271,13 +270,9 @@ class MainActivity : Activity() {
         val hasCallScreeningRole = CallBlockerService.isCallScreeningRoleHeld(this)
         val hasContactsPermission = isPermissionGranted(Manifest.permission.READ_CONTACTS)
 
-        // Contacts are only consulted when somebody is meant to get through, so when
-        // everything is blocked the permission is neither needed nor worth nagging for.
-        val needsContacts = !preferences.blockEveryIncomingCall
-
         screeningRoleButton.visibility = if (hasCallScreeningRole) View.GONE else View.VISIBLE
         contactsPermissionButton.visibility =
-            if (hasContactsPermission || !needsContacts) View.GONE else View.VISIBLE
+            if (hasContactsPermission) View.GONE else View.VISIBLE
 
         val isSilencing = preferences.silenceInsteadOfReject
         when {
@@ -295,6 +290,15 @@ class MainActivity : Activity() {
                 R.color.surface_variant,
                 R.color.on_surface,
             )
+            // Needed even when everything is blocked: without it Android lets calls from
+            // saved contacts ring without asking this app.
+            !hasContactsPermission -> showStatus(
+                R.string.status_no_contacts,
+                missingContactsDetail(),
+                R.drawable.ic_attention,
+                R.color.attention_container,
+                R.color.on_attention_container,
+            )
             preferences.blockEveryIncomingCall -> showStatus(
                 R.string.status_blocking_everything,
                 if (isSilencing) {
@@ -305,13 +309,6 @@ class MainActivity : Activity() {
                 R.drawable.ic_blocked,
                 R.color.primary_container,
                 R.color.on_primary_container,
-            )
-            !hasContactsPermission -> showStatus(
-                R.string.status_no_contacts,
-                R.string.status_no_contacts_detail,
-                R.drawable.ic_attention,
-                R.color.attention_container,
-                R.color.on_attention_container,
             )
             else -> showStatus(
                 R.string.status_active,
@@ -326,6 +323,13 @@ class MainActivity : Activity() {
             )
         }
     }
+
+    private fun missingContactsDetail(): Int =
+        if (preferences.blockEveryIncomingCall) {
+            R.string.status_no_contacts_blocking_everything_detail
+        } else {
+            R.string.status_no_contacts_detail
+        }
 
     private fun showStatus(
         titleRes: Int,
