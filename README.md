@@ -64,6 +64,7 @@ The Gradle wrapper is committed, so nothing needs installing beyond a JDK and th
 ```bash
 ./gradlew assembleDebug                        # app/build/outputs/apk/debug/
 ./gradlew installDebug                         # to a connected device
+./gradlew testDebugUnitTest                    # unit tests
 ./gradlew assembleRelease                      # minified + resource-shrunk
 ```
 
@@ -80,7 +81,7 @@ sdk.dir=/path/to/Android/Sdk
 | Job | What it does |
 | --- | --- |
 | `translations` | Checks translations are complete and declared in `locales_config.xml`. |
-| `build` | Builds the debug APK and the release bundle, uploaded as artifacts. |
+| `build` | Runs the unit tests, then builds the debug APK and the release bundle, uploaded as artifacts. |
 | `lint` | Runs Android lint. Informational — it does not block. |
 
 The debug APK is signed with the standard debug key and installs on a device as-is — the

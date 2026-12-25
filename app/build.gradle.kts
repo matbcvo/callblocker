@@ -82,6 +82,9 @@ kotlin {
     }
 }
 
-// No dependencies on purpose: the whole app runs on framework APIs, which keeps the
-// release artifact tiny once R8 shrinks the Kotlin stdlib.
-dependencies {}
+// The app itself has no dependencies on purpose: it runs on framework APIs, which keeps
+// the release artifact tiny once R8 shrinks the Kotlin stdlib. JUnit is only used by the
+// unit tests and never ends up in the app.
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+}

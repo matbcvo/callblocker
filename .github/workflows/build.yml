@@ -46,6 +46,9 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
       - name: Build debug APK and release bundle
         run: ./gradlew assembleDebug bundleRelease --stacktrace
 
