@@ -22,7 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:singleLine="true"
+            android:maxLines="2"
             android:textAppearance="@style/RowTitle" />
 
         <TextView
@@ -32,7 +32,7 @@
             android:textAppearance="@style/RowSummary" />
     </LinearLayout>
 
-    <!-- Both hidden for withheld numbers, where there is nothing to dial. -->
+    <!-- All hidden for withheld numbers, where there is nothing to dial or save. -->
     <ImageButton
         android:id="@+id/button_call_back"
         style="@style/IconButton"
@@ -48,4 +48,12 @@
         android:layout_height="48dp"
         android:contentDescription="@string/action_send_message"
         android:src="@drawable/ic_message" />
+
+    <ImageButton
+        android:id="@+id/button_add_to_contacts"
+        style="@style/IconButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/action_add_to_contacts"
+        android:src="@drawable/ic_add_contact" />
 </LinearLayout>

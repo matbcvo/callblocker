@@ -45,7 +45,8 @@ swallows every call when a permission changes is worse than no blocker at all.
 - **Notify me** — a low-priority notification per blocked caller.
 
 The app also keeps its own list of the last 100 blocked calls, opened from the main
-screen, which shows the latest one.
+screen, which shows the latest one. From there you can call a number back, message it, or
+add it to your contacts so that it rings next time.
 
 ## Requirements
 

@@ -9,6 +9,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.ContactsContract
 import android.text.format.DateUtils
 import android.view.Menu
 import android.view.MenuItem
@@ -20,7 +21,8 @@ import android.widget.Toast
 
 /**
  * The list of recently blocked calls, on its own screen so the main screen stays a
- * settings screen. Each row offers to call the number back or send it a message.
+ * settings screen. Each row offers to call the number back, send it a
+ * message, or save it as a contact so that it can ring next time.
  */
 class BlockedCallsActivity : Activity() {
 
@@ -131,9 +133,12 @@ class BlockedCallsActivity : Activity() {
         val callButton = rowView.findViewById<ImageButton>(R.id.button_call_back)
         val messageButton = rowView.findViewById<ImageButton>(R.id.button_send_message)
 
-        // Nothing to dial or text when the caller withheld their number.
+        val addContactButton = rowView.findViewById<ImageButton>(R.id.button_add_to_contacts)
+
+        // Nothing to dial, text or save when the caller withheld their number.
         callButton.visibility = if (hasNumber) View.VISIBLE else View.GONE
         messageButton.visibility = if (hasNumber) View.VISIBLE else View.GONE
+        addContactButton.visibility = if (hasNumber) View.VISIBLE else View.GONE
 
         if (hasNumber) {
             // ACTION_DIAL opens the dialer with the number filled in rather than placing
@@ -144,6 +149,15 @@ class BlockedCallsActivity : Activity() {
             messageButton.setOnClickListener {
                 startExternally(
                     Intent(Intent.ACTION_SENDTO, phoneUri("smsto", blockedCall.number))
+                )
+            }
+            // The contacts app asks whether to create a contact or extend an existing one,
+            // and does the saving, so this needs no permission to write contacts.
+            addContactButton.setOnClickListener {
+                startExternally(
+                    Intent(Intent.ACTION_INSERT_OR_EDIT)
+                        .setType(ContactsContract.Contacts.CONTENT_ITEM_TYPE)
+                        .putExtra(ContactsContract.Intents.Insert.PHONE, blockedCall.number)
                 )
             }
             // Long press to copy, as dialers and messaging apps do.
