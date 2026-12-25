@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 26dp wide, half the track, so it travels from one end exactly to the other. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:state_enabled="false">
+        <layer-list>
+            <item
+                android:bottom="4dp"
+                android:left="3dp"
+                android:right="3dp"
+                android:top="4dp">
+                <shape android:shape="oval">
+                    <size
+                        android:width="20dp"
+                        android:height="20dp" />
+                    <solid android:color="@color/surface" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_checked="true">
+        <layer-list>
+            <item
+                android:bottom="4dp"
+                android:left="3dp"
+                android:right="3dp"
+                android:top="4dp">
+                <shape android:shape="oval">
+                    <size
+                        android:width="20dp"
+                        android:height="20dp" />
+                    <solid android:color="@color/on_primary" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_enabled="false">
+        <layer-list>
+            <item
+                android:bottom="7dp"
+                android:left="6dp"
+                android:right="6dp"
+                android:top="7dp">
+                <shape android:shape="oval">
+                    <size
+                        android:width="14dp"
+                        android:height="14dp" />
+                    <solid android:color="@color/switch_disabled" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item
+                android:bottom="7dp"
+                android:left="6dp"
+                android:right="6dp"
+                android:top="7dp">
+                <shape android:shape="oval">
+                    <size
+                        android:width="14dp"
+                        android:height="14dp" />
+                    <solid android:color="@color/outline" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

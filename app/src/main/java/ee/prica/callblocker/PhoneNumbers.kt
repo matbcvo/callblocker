@@ -28,3 +28,14 @@ internal fun Context.formatPhoneNumberForDisplay(number: String): String {
         ?: Locale.getDefault().country
     return PhoneNumberUtils.formatNumber(number, countryIso) ?: number
 }
+
+/**
+ * The caller as shown on screen. A withheld number is stored empty, so its label is
+ * localised here rather than baked into the history when the call arrived.
+ */
+internal fun Context.describeCaller(blockedCall: BlockedCall): String =
+    if (blockedCall.number.isBlank()) {
+        getString(R.string.unknown_number)
+    } else {
+        formatPhoneNumberForDisplay(blockedCall.number)
+    }

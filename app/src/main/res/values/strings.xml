@@ -4,8 +4,10 @@
 
     <string name="status_active">Blocking is on</string>
     <string name="status_active_detail">Incoming calls from numbers that are not in your contacts are rejected.</string>
+    <string name="status_active_silenced_detail">Incoming calls from numbers that are not in your contacts are silenced.</string>
     <string name="status_blocking_everything">Blocking every incoming call</string>
     <string name="status_blocking_everything_detail">Every incoming call is rejected, including calls from your contacts. Nobody can reach you by phone.</string>
+    <string name="status_blocking_everything_silenced_detail">Every incoming call is silenced, including calls from your contacts. Your phone will not ring for anyone.</string>
     <string name="status_paused">Blocking is paused</string>
     <string name="status_paused_detail">Every incoming call rings through until you turn blocking back on.</string>
     <string name="status_inactive">Not set up</string>
@@ -15,19 +17,19 @@
 
     <string name="action_set_screening_app">Set as call screening app</string>
     <string name="action_allow_contacts">Allow contacts access</string>
-    <string name="action_clear">Clear</string>
 
-    <string name="option_enabled">Block incoming calls from unknown numbers</string>
-    <string name="option_block_contacts">Block incoming calls from contacts</string>
+    <string name="section_who_to_block">Who to block</string>
+    <string name="section_when_blocked">When a call is blocked</string>
+    <string name="option_enabled">Block unknown numbers</string>
+    <string name="option_block_contacts">Block contacts too</string>
     <string name="option_block_contacts_hint">Nobody gets through, including people in your contacts. A callback from a doctor, a delivery driver, or an emergency service will be blocked as well.</string>
-    <string name="option_silence">Silence incoming calls instead of rejecting them</string>
+    <string name="option_silence">Silence instead of rejecting</string>
     <string name="option_silence_hint">The caller hears normal ringing and can leave voicemail. Your phone stays quiet.</string>
-    <string name="option_call_log">Keep blocked calls in the system call log</string>
-    <string name="option_notify">Notify me when an incoming call is blocked</string>
+    <string name="option_call_log">Keep in the system call log</string>
+    <string name="option_notify">Notify me</string>
 
     <string name="history_title">Recently blocked calls</string>
     <string name="history_empty">No incoming calls blocked yet.</string>
-    <string name="action_view_blocked_calls">View recently blocked calls</string>
     <string name="action_clear_history">Clear this list</string>
     <string name="clear_history_confirm">Clear the list of recently blocked calls? This cannot be undone.</string>
     <string name="action_call_back">Call back</string>
@@ -50,4 +52,5 @@
     <string name="role_unavailable">This device does not support call screening apps.</string>
     <string name="role_denied">Blocking stays off until this app is the call screening app.</string>
     <string name="contacts_denied">Without contacts access every incoming call rings through.</string>
+    <string name="notifications_denied">Notifications are turned off for this app. You can allow them in system settings.</string>
 </resources>

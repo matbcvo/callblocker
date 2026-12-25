@@ -26,7 +26,7 @@ class BlockedCallsActivity : Activity() {
 
     private lateinit var preferences: Preferences
     private lateinit var listContainer: LinearLayout
-    private lateinit var emptyText: TextView
+    private lateinit var emptyView: View
 
     /** Drives whether the clear action is offered; there is nothing to clear when empty. */
     private var hasBlockedCalls = false
@@ -39,7 +39,7 @@ class BlockedCallsActivity : Activity() {
 
         preferences = Preferences(this)
         listContainer = findViewById(R.id.history_container)
-        emptyText = findViewById(R.id.history_empty_message)
+        emptyView = findViewById(R.id.history_empty)
     }
 
     override fun onResume() {
@@ -88,37 +88,45 @@ class BlockedCallsActivity : Activity() {
         listContainer.removeAllViews()
 
         hasBlockedCalls = blockedCalls.isNotEmpty()
-        emptyText.visibility = if (hasBlockedCalls) View.GONE else View.VISIBLE
+        emptyView.visibility = if (hasBlockedCalls) View.GONE else View.VISIBLE
         invalidateOptionsMenu()
 
-        for ((index, blockedCall) in blockedCalls.withIndex()) {
-            listContainer.addView(
-                createRow(blockedCall, isLastRow = index == blockedCalls.lastIndex)
-            )
+        for ((day, callsThatDay) in blockedCalls.groupBy { dayLabel(it.timeMillis) }) {
+            val headingView = layoutInflater
+                .inflate(R.layout.item_day_heading, listContainer, false) as TextView
+            headingView.text = day
+            listContainer.addView(headingView)
+
+            for ((index, blockedCall) in callsThatDay.withIndex()) {
+                val rowView = createRow(blockedCall)
+                rowView.setBackgroundResource(rowBackground(index, callsThatDay.size))
+                listContainer.addView(rowView)
+            }
         }
     }
 
-    private fun createRow(blockedCall: BlockedCall, isLastRow: Boolean): View {
-        val rowView = layoutInflater.inflate(R.layout.item_blocked_call, listContainer, false)
-        // No trailing hairline under the final row; it would read as a cut-off list.
-        rowView.findViewById<View>(R.id.row_divider).visibility =
-            if (isLastRow) View.GONE else View.VISIBLE
+    /** "Today", "Yesterday" and so on, already translated by the platform. */
+    private fun dayLabel(timeMillis: Long): String =
+        DateUtils.getRelativeTimeSpanString(
+            timeMillis,
+            System.currentTimeMillis(),
+            DateUtils.DAY_IN_MILLIS,
+        ).toString()
 
-        // A withheld number is stored empty, so the label is localised here rather than
-        // baked into the history when the call arrived.
+    /** Rounds only the outer corners of a day's rows, so they read as one group. */
+    private fun rowBackground(index: Int, rowCount: Int): Int = when {
+        rowCount == 1 -> R.drawable.row_single
+        index == 0 -> R.drawable.row_top
+        index == rowCount - 1 -> R.drawable.row_bottom
+        else -> R.drawable.row_middle
+    }
+
+    private fun createRow(blockedCall: BlockedCall): View {
+        val rowView = layoutInflater.inflate(R.layout.item_blocked_call, listContainer, false)
         val hasNumber = blockedCall.number.isNotBlank()
-        rowView.findViewById<TextView>(R.id.blocked_number).text =
-            if (hasNumber) {
-                formatPhoneNumberForDisplay(blockedCall.number)
-            } else {
-                getString(R.string.unknown_number)
-            }
+        rowView.findViewById<TextView>(R.id.blocked_number).text = describeCaller(blockedCall)
         rowView.findViewById<TextView>(R.id.blocked_time).text =
-            DateUtils.getRelativeTimeSpanString(
-                blockedCall.timeMillis,
-                System.currentTimeMillis(),
-                DateUtils.MINUTE_IN_MILLIS,
-            )
+            DateUtils.formatDateTime(this, blockedCall.timeMillis, DateUtils.FORMAT_SHOW_TIME)
 
         val callButton = rowView.findViewById<ImageButton>(R.id.button_call_back)
         val messageButton = rowView.findViewById<ImageButton>(R.id.button_send_message)
@@ -139,7 +147,7 @@ class BlockedCallsActivity : Activity() {
                 )
             }
             // Long press to copy, as dialers and messaging apps do.
-            rowView.findViewById<View>(R.id.row_content).setOnLongClickListener {
+            rowView.setOnLongClickListener {
                 copyNumber(blockedCall.number)
                 true
             }
