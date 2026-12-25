@@ -165,7 +165,8 @@ monotonic, because Play rejects a re-used `versionCode`.
 
 ### 4. What Play needs beyond the build
 
-- **`targetSdk 36`** — mandatory for new apps from 31 August 2026. Already set.
+- **`targetSdk 36` or higher** — mandatory for new apps from 31 August 2026. The app
+  already targets 37.
 - **Privacy policy URL** — required, because the app reads contacts. Published from
   `docs/` by `.github/workflows/pages.yml`:
   <https://matbcvo.github.io/callblocker/privacy.html>
@@ -185,7 +186,7 @@ rather than a broadcast receiver.
    picker. This replaces whatever screening app you had before (Google's spam filter, a
    carrier app, etc.); only one can hold the role.
 2. Tap **Allow contacts access**.
-3. The status line should read **Blocking is on**.
+3. The status card should read **Blocking is on**.
 
 ## Verifying
 
